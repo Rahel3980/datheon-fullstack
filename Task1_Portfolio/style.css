@@ -1,0 +1,187 @@
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap");
+:root { --text: #1b1a19; --accent: #9b5de5; }
+body { --bg1: #fdeee4; --bg2: #efe6ff; --bg3: #e0f4ff; --card: #ffffffb3; }
+body.dark { --text: #eeeefa; --accent: #c8a6ff; --bg1: #17162f; --bg2: #2a1e4d; --bg3: #0f2a3d; --card: #ffffff12; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  color: var(--text);
+  background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3)) fixed;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  max-width: 1100px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 90px 20px;
+}
+a { color: var(--accent); }
+section { border-top: 1px solid #8884; padding: 30px 0; }
+
+nav, footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  background: var(--bg2);
+  padding: 12px max(20px, calc((100% - 1100px) / 2));
+  box-shadow: 0 0 8px #0002;
+}
+nav { top: 0; }
+footer { bottom: 0; justify-content: center; }
+nav a, footer a { color: var(--text); text-decoration: none; }
+nav a:hover, footer a:hover, footer i { color: var(--accent); }
+
+button, .btn {
+  cursor: pointer;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 22px;
+  background: var(--accent);
+  color: #1b1a19;
+  font-weight: bold;
+  text-decoration: none;
+}
+button { margin-left: auto; }
+.btn { display: inline-block; }
+
+.hero { display: grid; grid-template-columns: 1fr 380px; align-items: center; gap: 40px; padding: 30px 0 60px; }
+.hero h1 { font-size: 3.2rem; line-height: 1.15; margin: 10px 0; }
+.hero h1 span { color: var(--accent); display: block; }
+.tag { color: var(--accent); font-size: 0.8rem; font-weight: bold; letter-spacing: 2px; }
+.hero img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  object-position: 30% 40%;
+  border-radius: 58% 42% 45% 55% / 50% 52% 48% 50%;
+}
+@media (max-width: 750px) { .hero { grid-template-columns: 1fr; } }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.card { background: var(--card); border: 1px solid #8884; border-radius: 16px; padding: 20px; transition: transform 0.2s; }
+.card:hover { transform: translateY(-6px); }
+
+.contact { display: block; text-align: center; text-decoration: none; color: var(--text); }
+.contact i { font-size: 2.5rem; color: var(--accent); }
+.contact p { overflow-wrap: anywhere; }
+nav a.logo {
+  display: inline-block;
+  font-family: "Dancing Script", cursive;
+  font-size: 2rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #7c3aed, #db2777, #0891b2, #7c3aed);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: colorFlow 6s linear infinite, spin 5s ease-in-out infinite;
+}
+
+@keyframes colorFlow {
+  from { background-position: 0% 50%; }
+  to   { background-position: 100% 50%; }
+}
+
+@keyframes spin {
+  0%, 70% { transform: perspective(400px) rotateY(0deg); }
+  100%    { transform: perspective(400px) rotateY(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav a.logo { animation: none; }
+}
+/* Menu links: sliding underline */
+nav a:not(.logo) {
+  position: relative;
+  transition: color 0.3s;
+}
+nav a:not(.logo)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #7c3aed, #db2777);
+  transition: width 0.3s;
+}
+nav a:not(.logo):hover,
+nav a:not(.logo):focus-visible { color: #9b5de5; }
+nav a:not(.logo):hover::after,
+nav a:not(.logo):focus-visible::after { width: 100%; }
+
+/* Buttons: lift, glow and press */
+.btn, #theme {
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn { display: inline-block; }
+.btn:hover, #theme:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(155, 93, 229, 0.45);
+}
+.btn:active, #theme:active { transform: scale(0.95); }
+
+/* Cards: rise */
+.card { transition: transform 0.3s, box-shadow 0.3s; }
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 30px rgba(155, 93, 229, 0.3);
+}
+
+/* Footer icons: jump and wiggle */
+footer a i {
+  display: inline-block;
+  transition: transform 0.3s;
+}
+footer a:hover i { transform: translateY(-6px) rotate(-12deg) scale(1.3); }
+
+/* Photo: grow and glow */
+.hero img { transition: transform 0.4s, box-shadow 0.4s; }
+.hero img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 40px rgba(155, 93, 229, 0.6);
+}
+
+/* For visitors who turn off motion */
+@media (prefers-reduced-motion: reduce) {
+  .btn, #theme, .card, footer a i, .hero img { transition: none; }
+}
+
+/* Links: match the name color */
+nav a:not(.logo),
+footer a,
+.card a,
+a.card,
+a.card h3,
+a.card p {
+  color: #c026d3;
+}
+
+/* Icons */
+footer a i,
+.card i {
+  color: #c026d3;
+}
+
+/* Hover color */
+nav a:not(.logo):hover,
+footer a:hover,
+.card a:hover {
+  color: #db2777;
+}
+
+/* Buttons: same gradient as the name */
+.btn,
+#theme {
+  background: linear-gradient(90deg, #7c3aed, #db2777);
+  color: #ffffff;
+  border: none;
+}
